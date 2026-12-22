@@ -12,7 +12,13 @@ import { canEmbedGame } from "./game-embed";
 
 async function readStaticJson<T>(pathname: string): Promise<T | null> {
   const request = getRequest();
-  const response = await fetch(new URL(pathname, request.url));
+  const url = new URL(pathname, request.url);
+  // The local SSR engine normalizes its request origin and drops the dev port.
+  // Keep published requests on their original origin.
+  if (import.meta.env.DEV && url.hostname === "localhost" && !url.port) {
+    url.port = "8080";
+  }
+  const response = await fetch(url);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("The game catalog could not be read");
   return (await response.json()) as T;
