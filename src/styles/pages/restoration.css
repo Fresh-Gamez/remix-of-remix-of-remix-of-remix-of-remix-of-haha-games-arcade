@@ -66,26 +66,10 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-restored .portal-game-card-image img { object-fit: contain; transform: none; }
 .fresh-restored .portal-game-card-image .portal-game-card-backdrop { position: absolute; inset: 0; object-fit: cover; filter: blur(16px) brightness(.7); transform: scale(1.15); }
 .fresh-restored .portal-game-card-image .portal-game-card-foreground { position: relative; z-index: 1; object-fit: contain; }
-.fresh-restored .portal-game-card:hover .portal-game-card-foreground, .fresh-restored .portal-game-card:focus-visible .portal-game-card-foreground { transform: none; }
 .fresh-restored .fresh-mosaic .portal-game-card { display: flex; flex-direction: column; height: 100%; }
 .fresh-restored .fresh-mosaic .portal-game-card-image { flex: 1; height: 100%; }
-.fresh-restored .portal-game-card:focus-visible { outline: 2px solid var(--fresh-purple); outline-offset: 2px; }
-.fresh-restored .portal-game-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 2px solid var(--fresh-purple); border-radius: inherit; opacity: 0; pointer-events: none; }
-.fresh-restored .portal-game-card:focus-visible::after, .fresh-restored .portal-game-card:active::after { opacity: 1; }
-/* A single interaction, not a looping animation or an extra media download. */
-.fresh-restored .portal-game-card-image::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, var(--fresh-surface) 28%, transparent) 50%, transparent 75%); transform: translateX(-120%); opacity: 0; pointer-events: none; }
-@media (hover:hover) and (pointer:fine) {
-  .fresh-restored .portal-game-card:hover { box-shadow: var(--fresh-hover); }
-  .fresh-restored .portal-game-card:hover::after { opacity: 1; }
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .fresh-restored .portal-game-card-image .portal-game-card-foreground { transition: transform .2s ease-out; }
-  .fresh-restored .portal-game-card-image::after { transition: transform .45s ease-out, opacity .2s ease; }
-  .fresh-restored .portal-game-card:hover .portal-game-card-foreground, .fresh-restored .portal-game-card:focus-visible .portal-game-card-foreground { transform: scale(1.035); }
-  .fresh-restored .portal-game-card:hover .portal-game-card-image::after, .fresh-restored .portal-game-card:focus-visible .portal-game-card-image::after { transform: translateX(120%); opacity: 1; }
-  .fresh-restored .fresh-card-caption { transform: translateY(5px); transition: opacity .15s ease, transform .2s ease-out; }
-  .fresh-restored .portal-game-card:hover .fresh-card-caption, .fresh-restored .portal-game-card:focus-visible .fresh-card-caption { transform: translateY(0); }
-}
+.fresh-restored .portal-game-card:hover, .fresh-restored .portal-game-card:focus-visible { box-shadow: var(--fresh-hover); }
+.fresh-restored .portal-game-card:hover::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--fresh-purple); border-radius: 14px; pointer-events: none; }
 .fresh-card-caption { position: absolute; z-index: 2; inset: auto 0 0; padding: 20px 10px 9px; background: linear-gradient(transparent,rgba(0,0,0,.72)); color: white; text-shadow: 0 1px 3px rgba(0,0,0,.55); pointer-events: none; }
 .fresh-restored .portal-game-card strong { font-size: 13px; line-height: 1.25; min-height: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; display: block; }
 .fresh-restored .portal-game-card-category { color: white; font-size: 10px; display: none; }
