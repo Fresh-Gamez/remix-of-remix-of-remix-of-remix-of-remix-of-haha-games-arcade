@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Arcade catalog
+- Keep the imported public game catalog in immutable, paginated JSON and detail shards; read only the pages needed per request so the full catalog is never loaded into server memory.
+- Preserve the existing TanStack app structure and pinned framework versions when importing arcade modules; shared portal UI stays in src/components and catalog server functions stay in src/lib.

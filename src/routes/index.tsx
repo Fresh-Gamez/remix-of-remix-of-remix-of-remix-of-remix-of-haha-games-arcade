@@ -1,23 +1,41 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { z } from "zod";
+import { GamePortal } from "../components/game-portal";
+import { catalogManifestQueryOptions, catalogPageQueryOptions } from "../lib/catalog";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  validateSearch: z.object({ q: z.string().optional() }),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(catalogManifestQueryOptions()),
+      context.queryClient.ensureQueryData(catalogPageQueryOptions("all", 1)),
+    ]);
+  },
+  head: () => ({ meta: [
+    { title: "Free online games | Fresh Games" },
+    { name: "description", content: "Discover thousands of browser games. Browse by category or search for your next favorite." },
+    { property: "og:title", content: "Free online games | Fresh Games" },
+    { property: "og:description", content: "Discover thousands of browser games. Browse by category or search for your next favorite." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: CatalogPage,
+  errorComponent: CatalogError,
+  notFoundComponent: () => <main className="game-player-missing"><h1>Collection not found</h1><Link to="/">Browse all games</Link></main>,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function CatalogPage() {
+  const { q } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return <GamePortal collection="all" title="Free online games" description="Discover thousands of browser games. Browse by category or search for your next favorite."
+    searchQuery={q ?? ""}
+    onSearchChange={(query) => void navigate({ to: ".", replace: true, resetScroll: false, search: query ? { q: query } : {} })} />;
+}
+
+function CatalogError({ reset }: ErrorComponentProps) {
+  const router = useRouter();
+  return <main className="game-player-missing"><h1>The games didn’t load</h1>
+    <p>Please try loading the catalog again.</p>
+    <button type="button" onClick={() => { void router.invalidate(); reset(); }}>Try again</button>
+    <Link to="/">Browse all games</Link></main>;
 }
