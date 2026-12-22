@@ -27,7 +27,7 @@ function useCatalogFiles() {
 describe("sharded player catalog", () => {
   it("reads the local catalog through the dev server when SSR drops its port", async () => {
     vi.mocked(getRequest).mockReturnValueOnce(new Request("http://localhost/"));
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ total: 39596 })));
+    const fetchMock = vi.fn(async (_input: URL) => new Response(JSON.stringify({ total: 39596 })));
     vi.stubGlobal("fetch", fetchMock);
     await readCatalogManifest();
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe("http://localhost:8080/data/catalog/manifest.json");
@@ -35,7 +35,7 @@ describe("sharded player catalog", () => {
 
   it("preserves the published origin when reading the catalog", async () => {
     vi.mocked(getRequest).mockReturnValueOnce(new Request("https://arcade.example/"));
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ total: 39596 })));
+    const fetchMock = vi.fn(async (_input: URL) => new Response(JSON.stringify({ total: 39596 })));
     vi.stubGlobal("fetch", fetchMock);
     await readCatalogManifest();
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe("https://arcade.example/data/catalog/manifest.json");
