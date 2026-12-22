@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { getRequest } from "@tanstack/react-start/server";
 
 vi.mock("@tanstack/react-start/server", () => ({
-  getRequest: () => new Request("https://arcade.example/game/test"),
+  getRequest: vi.fn(() => new Request("https://arcade.example/game/test")),
 }));
 
-import { readGamePage } from "../lib/catalog.server";
+import { readCatalogManifest, readGamePage } from "../lib/catalog.server";
 import { gameShardKey } from "../lib/catalog-shared";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -24,6 +25,22 @@ function useCatalogFiles() {
 }
 
 describe("sharded player catalog", () => {
+  it("reads the local catalog through the dev server when SSR drops its port", async () => {
+    vi.mocked(getRequest).mockReturnValueOnce(new Request("http://localhost/"));
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ total: 39596 })));
+    vi.stubGlobal("fetch", fetchMock);
+    await readCatalogManifest();
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("http://localhost:8080/data/catalog/manifest.json");
+  });
+
+  it("preserves the published origin when reading the catalog", async () => {
+    vi.mocked(getRequest).mockReturnValueOnce(new Request("https://arcade.example/"));
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ total: 39596 })));
+    vi.stubGlobal("fetch", fetchMock);
+    await readCatalogManifest();
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("https://arcade.example/data/catalog/manifest.json");
+  });
+
   it("loads an exact feed game beyond the original 43 without loading the full catalog", async () => {
     const calls = useCatalogFiles();
     const result = await readGamePage("bolt-pop-screw-puzzle");
