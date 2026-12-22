@@ -1,0 +1,117 @@
+{
+  "source": "https://github.com/libraryfreshteachers/remix-of-remix-of-remix-of-remix-of-remix-of-haha-games-arcade",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Repository routes and shared arcade UI",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "catalog",
+      "source": "Bundled public/data JSON: 39,596 entries",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "assets",
+      "source": "Bundled game artwork and Fresh Games favicon",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "game providers",
+      "source": "GameMonetize and MacVG HTTPS frames",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "schema",
+      "source": "No database detected in application call sites",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "records",
+      "source": "Static catalog included; no user records detected",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "auth identities",
+      "source": "App has no visitor accounts",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "authorization",
+      "source": "Public catalog and restricted game-frame hosts",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "No visitor uploads detected",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Public read-only catalog server functions",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify imported app"
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "None detected",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "secrets",
+      "source": "None detected",
+      "outcome": "not-applicable",
+      "status": "not-applicable",
+      "next_action": null
+    },
+    {
+      "capability": "history",
+      "source": "Source explicitly does not save play history",
+      "outcome": "source-limitation",
+      "status": "source-limitation",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "No published URL supplied",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Publish when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "Desktop and phone navigation, search, categories, and player",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Run checks"
+    }
+  ]
+}

@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as GameSlugRouteImport } from './routes/game.$slug'
+import { Route as TagsChristmasRouteImport } from './routes/tags.christmas'
+import { Route as TagsWinterRouteImport } from './routes/tags.winter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GameSlugRoute = GameSlugRouteImport.update({
+  id: '/game/$slug',
+  path: '/game/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagsChristmasRoute = TagsChristmasRouteImport.update({
+  id: '/tags/christmas',
+  path: '/tags/christmas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagsWinterRoute = TagsWinterRouteImport.update({
+  id: '/tags/winter',
+  path: '/tags/winter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/game/$slug': typeof GameSlugRoute
+  '/tags/christmas': typeof TagsChristmasRoute
+  '/tags/winter': typeof TagsWinterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/game/$slug': typeof GameSlugRoute
+  '/tags/christmas': typeof TagsChristmasRoute
+  '/tags/winter': typeof TagsWinterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/game/$slug': typeof GameSlugRoute
+  '/tags/christmas': typeof TagsChristmasRoute
+  '/tags/winter': typeof TagsWinterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/history'
+    | '/category/$slug'
+    | '/game/$slug'
+    | '/tags/christmas'
+    | '/tags/winter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/history'
+    | '/category/$slug'
+    | '/game/$slug'
+    | '/tags/christmas'
+    | '/tags/winter'
+  id:
+    | '__root__'
+    | '/'
+    | '/history'
+    | '/category/$slug'
+    | '/game/$slug'
+    | '/tags/christmas'
+    | '/tags/winter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HistoryRoute: typeof HistoryRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  GameSlugRoute: typeof GameSlugRoute
+  TagsChristmasRoute: typeof TagsChristmasRoute
+  TagsWinterRoute: typeof TagsWinterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/game/$slug': {
+      id: '/game/$slug'
+      path: '/game/$slug'
+      fullPath: '/game/$slug'
+      preLoaderRoute: typeof GameSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tags/christmas': {
+      id: '/tags/christmas'
+      path: '/tags/christmas'
+      fullPath: '/tags/christmas'
+      preLoaderRoute: typeof TagsChristmasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tags/winter': {
+      id: '/tags/winter'
+      path: '/tags/winter'
+      fullPath: '/tags/winter'
+      preLoaderRoute: typeof TagsWinterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HistoryRoute: HistoryRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  GameSlugRoute: GameSlugRoute,
+  TagsChristmasRoute: TagsChristmasRoute,
+  TagsWinterRoute: TagsWinterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
