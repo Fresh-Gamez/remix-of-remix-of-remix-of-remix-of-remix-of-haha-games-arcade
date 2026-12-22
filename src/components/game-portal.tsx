@@ -57,10 +57,10 @@ const featuredGames: CatalogGameSummary[] = [
     "thumbnail": "https://macvg-games.github.io/action-games/apple-shooter/Untitled.jpg"
   },
   {
-    "slug": "baby-clovers-christmas-cake",
-    "title": "Baby Clovers Christmas Cake",
-    "category": "Girls",
-    "thumbnail": "https://img.gamemonetize.com/ajdon855bc0zrqi6umsxhqvrkp65byaw/512x384.jpg"
+    "slug": "ludo-classic",
+    "title": "Ludo Classic",
+    "category": "Action",
+    "thumbnail": "https://img.gamemonetize.com/luqaexjt6itsaz00dfeooewpgm14xs9j/512x384.jpg"
   },
   {
     "slug": "dc-league-of-super-pets-jigsaw-puzzle",

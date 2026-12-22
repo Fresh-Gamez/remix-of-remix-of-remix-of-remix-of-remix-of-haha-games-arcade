@@ -12,3 +12,6 @@
 - [x] Assign the requested icons to all 21 categories.
 - [x] Feature the ten selected games with K-Pop Christmas Idol large, including mobile access.
 - [x] Verify updated desktop and mobile presentation and tests.
+
+- [x] Replace the featured Christmas cake game with Ludo Classic and remove generic player trouble text.
+- [x] Verify the updated featured card and clean player on desktop and mobile.

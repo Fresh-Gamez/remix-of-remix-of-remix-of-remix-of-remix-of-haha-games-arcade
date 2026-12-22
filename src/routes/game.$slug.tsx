@@ -124,7 +124,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
                 sandbox={GAME_FRAME_SANDBOX}
                 allow="fullscreen; autoplay; accelerometer; gyroscope; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; web-share"
                 allowFullScreen
-                onLoad={() => { setFrameLoaded(true); setNotice("Use the game’s controls inside the player. If it cannot start, select Game not working below."); }}
+                onLoad={() => setFrameLoaded(true)}
                 onError={() => setFrameFailed(true)}
               />
             </>
@@ -153,8 +153,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
         <div className="game-player-toolbar" aria-label="Game controls">
           <button type="button" onClick={() => void fullscreen()} disabled={!frameUrl}><Expand size={18} /> Fullscreen</button>
         </div>
-        {frameUrl && !frameFailed && <button type="button" className="game-player-trouble" onClick={() => setFrameFailed(true)}>Game not working</button>}
-        <p className="game-player-notice" role="status" aria-live="polite">{notice}</p>
+        {notice && <p className="game-player-notice" role="status" aria-live="polite">{notice}</p>}
 
         <section className="game-player-details" aria-labelledby="about-game">
           <div>
