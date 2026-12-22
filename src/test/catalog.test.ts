@@ -41,6 +41,37 @@ describe("sharded player catalog", () => {
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe("https://arcade.example/data/catalog/manifest.json");
   });
 
+  it("forwards preview access credentials on the same-origin catalog fallback", async () => {
+    const request = new Request("https://arcade.example/", {
+      headers: { Authorization: "Bearer preview-test", Cookie: "preview_session=test" },
+    });
+    vi.mocked(getRequest).mockReturnValueOnce(request);
+    const fetchMock = vi.fn(async (_input: URL, _init?: RequestInit) =>
+      new Response(JSON.stringify({ total: 39596 })),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(readCatalogManifest()).resolves.toMatchObject({ total: 39596 });
+    const forwardedHeaders = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
+    expect(forwardedHeaders.get("authorization")).toBe("Bearer preview-test");
+    expect(forwardedHeaders.get("cookie")).toBe("preview_session=test");
+  });
+
+  it("reads deployed catalog files directly instead of making a gated self-request", async () => {
+    const assetFetch = vi.fn(async (_input: Request) => new Response(JSON.stringify({ total: 39596 })));
+    const request = Object.assign(new Request("https://arcade.example/"), {
+      runtime: { cloudflare: { env: { ASSETS: { fetch: assetFetch } } } },
+    });
+    vi.mocked(getRequest).mockReturnValueOnce(request);
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(readCatalogManifest()).resolves.toMatchObject({ total: 39596 });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(assetFetch).toHaveBeenCalledOnce();
+    expect(assetFetch.mock.calls[0]?.[0].url).toBe("https://arcade.example/data/catalog/manifest.json");
+  });
+
   it("loads an exact feed game beyond the original 43 without loading the full catalog", async () => {
     const calls = useCatalogFiles();
     const result = await readGamePage("bolt-pop-screw-puzzle");
