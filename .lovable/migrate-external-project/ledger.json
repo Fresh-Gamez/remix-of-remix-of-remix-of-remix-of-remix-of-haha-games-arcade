@@ -5,29 +5,29 @@
       "capability": "code",
       "source": "Repository routes and shared arcade UI",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "catalog",
       "source": "Bundled public/data JSON: 39,596 entries",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "assets",
       "source": "Bundled game artwork and Fresh Games favicon",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "game providers",
       "source": "GameMonetize and MacVG HTTPS frames",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "preserved-unverified",
+      "next_action": "Confirm gameplay from provider frames; representative GameMonetize frame displayed black during check."
     },
     {
       "capability": "schema",
@@ -54,8 +54,8 @@
       "capability": "authorization",
       "source": "Public catalog and restricted game-frame hosts",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "uploaded file bytes",
@@ -68,8 +68,8 @@
       "capability": "public endpoints",
       "source": "Public read-only catalog server functions",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify imported app"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "callbacks and webhooks",
@@ -110,8 +110,15 @@
       "capability": "verification",
       "source": "Desktop and phone navigation, search, categories, and player",
       "outcome": "pending",
-      "status": "pending",
-      "next_action": "Run checks"
+      "status": "partial",
+      "next_action": "Confirm clipboard sharing and provider gameplay; all six routes, desktop/phone browsing, search, theme, carousel, accordion, replay, fullscreen and recovery checked; 16 tests passed."
+    },
+    {
+      "capability": "clipboard sharing",
+      "source": "Source Copy link control",
+      "outcome": "preserve",
+      "status": "blocked-verification",
+      "next_action": "Check copy in a normal browser; clipboard completion did not resolve in headless verification."
     }
   ]
 }

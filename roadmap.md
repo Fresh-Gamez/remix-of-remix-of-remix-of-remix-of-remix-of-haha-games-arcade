@@ -1,4 +1,6 @@
 # Current tasks
-- Import the repository app, preserving its catalog, pages, artwork, and providers.
-- Verify desktop and phone navigation, search, category pages, and representative game-player behavior.
-- Run source catalog tests and confirm the latest app checks.
+- [x] Import the repository app, catalog, pages, artwork, and providers.
+- [x] Verify desktop and phone browsing, search, categories, and player recovery controls.
+- [x] Pass all 16 tests and the latest app checks.
+- [ ] Provider gameplay confirmation awaits a working response from the external game providers.
+- [ ] Clipboard sharing verification awaits a normal-browser check; source control is retained.
