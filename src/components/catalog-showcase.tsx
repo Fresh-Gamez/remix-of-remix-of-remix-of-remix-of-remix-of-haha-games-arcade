@@ -32,11 +32,13 @@ export function GameCarousel({ title, items, category, multirow = false }: { tit
   return <section className="fresh-carousel" aria-label={title}>
     <div className="fresh-section-heading"><h2>{title}{category && <small className="fresh-heading-count">{category.count.toLocaleString("en-US")} games</small>}</h2><div className="fresh-carousel-controls">
       {category && <Link className="fresh-see-all" to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>See all {category.count.toLocaleString("en-US")} <ChevronRight size={14} /></Link>}
-      <button type="button" className="fresh-arrow" aria-label={`Previous ${title}`} onClick={() => scroll(-1)} disabled={start}><ChevronLeft size={18} /></button>
-      <button type="button" className="fresh-arrow" aria-label={`Next ${title}`} onClick={() => scroll(1)} disabled={end}><ChevronRight size={18} /></button>
     </div></div>
+    <div className="fresh-rail-navigation">
     <div ref={ref} className={`fresh-game-rail${multirow ? " fresh-game-rail-multi" : ""}`} onScroll={update} data-testid={`rail-${category?.slug ?? (multirow ? "favorites" : "featured")}`}>
       {items.map((game, index) => <GameCard key={game.slug} game={game} index={index + 1} />)}
+    </div>
+      <button type="button" className="fresh-edge-arrow fresh-edge-arrow-prev" aria-label={`Previous ${title}`} onClick={() => scroll(-1)} disabled={start}><ChevronLeft size={24} /></button>
+      <button type="button" className="fresh-edge-arrow fresh-edge-arrow-next" aria-label={`Next ${title}`} onClick={() => scroll(1)} disabled={end}><ChevronRight size={24} /></button>
     </div>
   </section>;
 }
