@@ -1,13 +1,19 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeftToLine, ArrowRightToLine, Car, Crosshair, Gamepad2, Ghost, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
+import { ArrowLeftToLine, ArrowRightToLine, Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "../lib/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
 import "../styles/pages/catalog.css";
 import "../styles/pages/restoration.css";
 
-const categoryIcons: Record<string, typeof Gamepad2> = { puzzle: Puzzle, racing: Car, shooting: Crosshair, action: Zap, adventure: Ghost, sports: Trophy, arcade: Gamepad2, hypercasual: Sparkles };
+const categoryIcons: Record<string, typeof Gamepad2> = {
+  puzzle: Puzzle, arcade: Joystick, hypercasual: Sparkles, girls: Heart,
+  racing: Car, adventure: Compass, shooting: Crosshair, action: Zap,
+  sports: Trophy, clicker: MousePointerClick, boys: Rocket, multiplayer: Users,
+  stickman: PersonStanding, "3d": Box, cooking: Utensils, soccer: Goal,
+  "baby-hazel": Baby, bejeweled: Gem, "2-player": Gamepad2, io: Globe, ai: Bot,
+};
 
 export function PortalChrome({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();

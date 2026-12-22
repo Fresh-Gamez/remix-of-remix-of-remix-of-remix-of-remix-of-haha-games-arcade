@@ -3,7 +3,12 @@
 - [x] Verify desktop and phone browsing, search, categories, and player recovery controls.
 - [x] Pass all 16 tests and the latest app checks.
 - [ ] Provider gameplay confirmation awaits a working response from the external game providers.
-- [ ] Clipboard sharing verification awaits a normal-browser check; source control is retained.
+- [x] Clipboard sharing verification superseded by requested removal of Copy link.
 
-- [ ] Correct card caption layering and add touch-friendly carousel edge arrows.
-- [ ] Verify desktop hover, keyboard arrows, and mobile horizontal browsing.
+- [x] Correct card caption layering and add touch-friendly carousel edge arrows.
+- [x] Verify desktop hover, keyboard arrows, and mobile horizontal browsing.
+
+- [x] Remove provider badge, Replay, and Copy link while retaining recovery.
+- [x] Assign the requested icons to all 21 categories.
+- [x] Feature the ten selected games with K-Pop Christmas Idol large, including mobile access.
+- [x] Verify updated desktop and mobile presentation and tests.

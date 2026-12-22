@@ -9,8 +9,6 @@ import {
 } from "@tanstack/react-router";
 import {
   ArrowLeft,
-  Check,
-  Copy,
   Expand,
   Gamepad2,
   History,
@@ -69,7 +67,6 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
   const frameUrl = getGameFrameUrl(game);
   const [frameLoaded, setFrameLoaded] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState("");
   const [frameFailed, setFrameFailed] = useState(false);
 
@@ -97,16 +94,6 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
     }
   };
 
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setNotice("Game link copied.");
-    } catch {
-      setNotice("Copy the game link from your browser's address bar.");
-    }
-  };
-
   const playRandom = () => {
     const choices = related.filter((item) => item.slug !== game.slug);
     const next = choices[Math.floor(Math.random() * choices.length)];
@@ -122,7 +109,6 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
             <span className="game-player-category">{game.category}</span>
             <h1>{game.title}</h1>
           </div>
-          {playable && <span className="game-player-provider">Provided by {game.provider}</span>}
         </div>
 
         <section className="game-player-stage" ref={playerRef} aria-label={`${game.title} player`}>
@@ -165,9 +151,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
         </section>
 
         <div className="game-player-toolbar" aria-label="Game controls">
-          <button type="button" onClick={replay} disabled={!frameUrl}><RefreshCw size={18} /> Replay</button>
           <button type="button" onClick={() => void fullscreen()} disabled={!frameUrl}><Expand size={18} /> Fullscreen</button>
-          <button type="button" onClick={() => void copyLink()}>{copied ? <Check size={18} /> : <Copy size={18} />}{copied ? "Copied" : "Copy link"}</button>
         </div>
         {frameUrl && !frameFailed && <button type="button" className="game-player-trouble" onClick={() => setFrameFailed(true)}>Game not working</button>}
         <p className="game-player-notice" role="status" aria-live="polite">{notice}</p>

@@ -7,6 +7,69 @@ import { VirtualGameGrid } from "./virtual-game-grid";
 import { GameCard } from "./game-card";
 import { CatalogGuide, CategoryCarousel, GameCarousel } from "./catalog-showcase";
 
+const featuredGames: CatalogGameSummary[] = [
+  {
+    "slug": "k-pop-christmas-idol",
+    "title": "K Pop Christmas Idol",
+    "category": "Girls",
+    "thumbnail": "https://img.gamemonetize.com/s9jn70yosylulxoqbt9yeuhkxcdv8k2u/512x384.jpg"
+  },
+  {
+    "slug": "glam-chic-corporate-aesthetic",
+    "title": "Glam Chic Corporate Aesthetic",
+    "category": "Girls",
+    "thumbnail": "https://img.gamemonetize.com/m4h8h124mjds5givu3lt8n6w5ddorsev/512x384.jpg"
+  },
+  {
+    "slug": "temple-run-2-macvg",
+    "title": "Temple Run 2",
+    "category": "Action",
+    "thumbnail": "https://macvg-games.github.io/action-games/temple-run-2/img/og-icon.png"
+  },
+  {
+    "slug": "subway-surfers",
+    "title": "Subway Surfers",
+    "category": "Action",
+    "thumbnail": "https://macvg-games.github.io/action-games/subway-surfers/img/splash.jpg"
+  },
+  {
+    "slug": "tetris",
+    "title": "Tetris",
+    "category": "Puzzle",
+    "thumbnail": "https://img.gamemonetize.com/g8zgstvqwtavxjr39z275w6vbevvpwv6/512x384.jpg"
+  },
+  {
+    "slug": "diana-s-city-fashion-beauty",
+    "title": "Diana S City Fashion Beauty",
+    "category": "Girls",
+    "thumbnail": "https://img.gamemonetize.com/4642r8665kprf9ro93k21yukzeojxwed/512x384.jpg"
+  },
+  {
+    "slug": "drive-mad-macvg",
+    "title": "Drive Mad",
+    "category": "Racing",
+    "thumbnail": "https://macvg-games.github.io/driving-games/drive-mad/logo.jpg"
+  },
+  {
+    "slug": "apple-shooter",
+    "title": "Apple Shooter",
+    "category": "Action",
+    "thumbnail": "https://macvg-games.github.io/action-games/apple-shooter/Untitled.jpg"
+  },
+  {
+    "slug": "baby-clovers-christmas-cake",
+    "title": "Baby Clovers Christmas Cake",
+    "category": "Girls",
+    "thumbnail": "https://img.gamemonetize.com/ajdon855bc0zrqi6umsxhqvrkp65byaw/512x384.jpg"
+  },
+  {
+    "slug": "dc-league-of-super-pets-jigsaw-puzzle",
+    "title": "DC League of Super Pets Jigsaw Puzzle",
+    "category": "Puzzle",
+    "thumbnail": "https://img.gamemonetize.com/6ec7kbt3srh4w9hvb8ji4sflvf9zkf57/512x384.jpg"
+  }
+];
+
 type GamePortalProps = { collection: string; title: string; description: string; searchQuery: string; onSearchChange: (query: string) => void };
 type WorkerResponse = { id: number; items: CatalogGameSummary[]; error: string | null };
 
@@ -95,7 +158,7 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
       <h1 className="portal-visually-hidden">Free online games</h1>
       <section className="fresh-featured" aria-label="Featured now">
         <div className="fresh-section-heading"><h2>Featured now 🔥</h2><a className="fresh-see-all" href="#discover-games">Explore games <ChevronDown size={14} /></a></div>
-        <div className="fresh-mosaic">{initialPage.items.slice(0, 9).map((game, index) => <GameCard key={game.slug} game={game} index={index} />)}</div>
+        <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} />)}</div>
       </section>
       <GameCarousel title="New & featured games" items={initialPage.items.slice(9, 27)} />
       <GameCarousel title="Explore favorites 🏆" items={initialPage.items.slice(24, 48)} multirow />

@@ -70,7 +70,7 @@ export function CatalogGuide({ categories }: { categories: CatalogCategory[] }) 
     <section className="fresh-guide"><h2>Play free games online at Fresh Games</h2><p>Discover a fresh adventure, solve a puzzle, or race to the finish. Choose a game and play right here in your browser—no visitor account required.</p>
       <Accordion type="single" collapsible>
         <AccordionItem value="genres"><AccordionTrigger>Explore by genre</AccordionTrigger><AccordionContent>Browse action, arcade, racing, puzzle, sports, and more. Each category is populated from our game catalog, so you can find the exact title shown on a card.</AccordionContent></AccordionItem>
-        <AccordionItem value="play"><AccordionTrigger>How do I play?</AccordionTrigger><AccordionContent>Open a game card, then select Play game. The game loads inside Fresh Games. Use the game’s own controls and the Replay or Fullscreen buttons beneath the player.</AccordionContent></AccordionItem>
+        <AccordionItem value="play"><AccordionTrigger>How do I play?</AccordionTrigger><AccordionContent>Open a game card, then select Play game. The game loads inside Fresh Games. Use the game’s own controls and the Fullscreen button beneath the player. If a game cannot start, select Game not working and then Retry game.</AccordionContent></AccordionItem>
         <AccordionItem value="devices"><AccordionTrigger>Can I play on my phone?</AccordionTrigger><AccordionContent>Many games support touch controls, while others require a keyboard or mouse. Check the device information on each game page. Third-party availability can vary; retry or choose another game if a title cannot start.</AccordionContent></AccordionItem>
       </Accordion>
     </section>
