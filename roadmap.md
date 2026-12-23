@@ -30,3 +30,7 @@
 - [x] Replace New & featured games with Continue playing and share confirmed clearing with History.
 - [x] Verify recent-game ordering, limits, desktop and phone browsing.
 - [x] Confirm visit-only history with the user; do not add Cloud or device persistence.
+
+- [ ] Add isolated, resumable WebP cover conversion and manual eight-shard GitHub Actions workflow.
+- [ ] Verify cover naming, batching, conversion, resuming, reports, and setup documentation.
+- [ ] Upload pilot and full cover batches: awaits Actions secrets and user-triggered GitHub runs.

@@ -1,0 +1,80 @@
+name: Prebake Game Covers to Cloudflare R2
+
+# Manual only. No app deployment, bucket creation, deletion, or writes to other prefixes.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Global cover limit across all 8 jobs (200 = representative pilot; 0 = all)'
+        type: string
+        default: '200'
+      dry_run:
+        description: 'Download and convert only; no R2 credentials required or uploads'
+        type: boolean
+        default: true
+      overwrite:
+        description: 'WARNING: replace existing games/ covers (leave false to resume)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prebake-game-covers
+  cancel-in-progress: false
+
+jobs:
+  prebake:
+    name: Covers ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ['1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8']
+    defaults:
+      run:
+        working-directory: scripts/game-covers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Install WebP encoder
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
+      - name: Install isolated conversion tools
+        run: bun install --frozen-lockfile
+      - name: Test naming, limits, resuming, and conversion
+        run: bun run test
+      - name: Inventory
+        run: bun run inventory
+      - name: Convert and upload game covers
+        env:
+          # Same account and bucket as the verified Fresh Teacher cover workflow.
+          # Keys MUST be a matching pair added to THIS repository's Actions secrets.
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || vars.R2_ACCOUNT_ID || 'e4ba93e271c09f884cdba8b98d7e1060' }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || 'thumbnails' }}
+          SHARD: ${{ matrix.shard }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          OVERWRITE: ${{ inputs.overwrite }}
+          CONCURRENCY: '4'
+          FETCH_TIMEOUT_MS: '30000'
+          FETCH_ATTEMPTS: '3'
+          QUALITY: '75'
+        run: bun run prebake
+      - name: Save progress and size reports even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-covers-${{ strategy.job-index }}
+          path: scripts/game-covers/reports/
+          if-no-files-found: warn
+          retention-days: 30

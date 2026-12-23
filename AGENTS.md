@@ -32,3 +32,6 @@ use the editor.
 ## Arcade catalog
 - Keep the imported public game catalog in immutable, paginated JSON and detail shards; read only the pages needed per request so the full catalog is never loaded into server memory.
 - Preserve the existing TanStack app structure and pinned framework versions when importing arcade modules; shared portal UI stays in src/components and catalog server functions stay in src/lib.
+
+## Cover automation
+- Keep game-cover conversion and R2 uploads in the isolated scripts/game-covers package and manual GitHub Actions workflow, never in the app runtime, so conversion dependencies and bulk catalog work do not burden visitors.
