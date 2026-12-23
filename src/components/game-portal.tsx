@@ -157,12 +157,11 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
   return <main className="portal-main" id="main-content" tabIndex={-1}>
     {homepage ? <>
       <h1 className="portal-visually-hidden">Free online games</h1>
-      <ContinuePlaying />
       <section className="fresh-featured" aria-label="Featured now">
         <div className="fresh-section-heading"><h2>Featured now 🔥</h2><a className="fresh-see-all" href="#discover-games">Explore games <ChevronDown size={14} /></a></div>
         <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} />)}</div>
       </section>
-      <GameCarousel title="New & featured games" items={initialPage.items.slice(9, 27)} />
+      <ContinuePlaying />
       <GameCarousel title="Explore favorites 🏆" items={initialPage.items.slice(24, 48)} multirow />
       {categoryOrder.map(slug => { const category = manifest.categories.find(item => item.slug === slug); return category ? <CategoryCarousel key={slug} category={category} /> : null; })}
       <section className="fresh-discovery" id="discover-games"><div className="fresh-section-heading"><h2>Discover more games</h2></div><p>Find your next favorite in the full catalog.</p><button type="button" className="fresh-browse-button" aria-expanded={browseOpen} aria-controls="full-catalog-grid" onClick={() => setBrowseOpen(open => !open)}>{browseOpen ? "Hide full catalog" : `Explore all ${manifest.total.toLocaleString("en-US")} games`} <ChevronDown size={18} /></button></section>

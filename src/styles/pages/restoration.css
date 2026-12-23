@@ -65,6 +65,8 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-carousel, .fresh-deferred-section { margin: 0 0 26px; min-width: 0; }
 .fresh-deferred-section .fresh-carousel { margin: 0; }
 .fresh-carousel-controls { display: flex; align-items: center; gap: 6px; }
+.fresh-carousel[aria-label="Continue playing"] .fresh-section-heading { flex-wrap: wrap; }
+.fresh-carousel[aria-label="Continue playing"] .fresh-carousel-controls { flex-wrap: wrap; }
 .fresh-rail-navigation { position: relative; isolation: isolate; }
 .fresh-edge-arrow { position: absolute; top: 4px; bottom: 6px; z-index: 3; width: 44px; border: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--fresh-surface) 85%, transparent); color: var(--fresh-accent-ink); cursor: pointer; transition: opacity .15s ease, background .15s ease; }
 .fresh-edge-arrow-prev { left: 0; border-radius: 0 24px 24px 0; }

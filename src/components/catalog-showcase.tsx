@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -8,7 +8,7 @@ import { GameCard } from "./game-card";
 import { RecentGameCard } from "./recent-game-card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 
-export function GameCarousel({ title, items, category, multirow = false, historyLink = false, onRemove }: { title: string; items: CatalogGameSummary[]; category?: CatalogCategory; multirow?: boolean; historyLink?: boolean; onRemove?: (slug: string) => void }) {
+export function GameCarousel({ title, items, category, multirow = false, historyLink = false, onRemove, headerAction }: { title: string; items: CatalogGameSummary[]; category?: CatalogCategory; multirow?: boolean; historyLink?: boolean; onRemove?: (slug: string) => void; headerAction?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [start, setStart] = useState(true);
   const [end, setEnd] = useState(false);
@@ -32,6 +32,7 @@ export function GameCarousel({ title, items, category, multirow = false, history
   };
   return <section className="fresh-carousel" aria-label={title}>
     <div className="fresh-section-heading"><h2>{title}{category && <small className="fresh-heading-count">{category.count.toLocaleString("en-US")} games</small>}</h2><div className="fresh-carousel-controls">
+      {headerAction}
       {historyLink && <Link className="fresh-see-all" to="/history">See all <ChevronRight size={14} /></Link>}
       {category && <Link className="fresh-see-all" to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>See all {category.count.toLocaleString("en-US")} <ChevronRight size={14} /></Link>}
     </div></div>

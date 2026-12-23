@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/pages/player.css";
-import { clearRecentGames, removeRecentGame, useRecentGames } from "../lib/recent-games";
+import { removeRecentGame, useRecentGames } from "../lib/recent-games";
 import { RecentGameCard } from "../components/recent-game-card";
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "../components/ui/alert-dialog";
+import { ClearHistoryButton } from "../components/clear-history-button";
 
 export const Route = createFileRoute("/history")({
   head: () => ({ meta: [
@@ -21,15 +20,7 @@ function HistoryPage() {
   const games = useRecentGames();
   return <main className="fresh-history" id="main-content">
     <div className="fresh-section-heading"><h1>History</h1>
-      {games.length > 0 && <AlertDialog>
-        <AlertDialogTrigger className="fresh-browse-button">Clear history</AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Clear your game history?</AlertDialogTitle>
-            <AlertDialogDescription>This removes all games from History and Continue playing. You can add them again by playing.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={clearRecentGames}>Clear history</AlertDialogAction></AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>}
+      {games.length > 0 && <ClearHistoryButton />}
     </div>
     <p>Games you opened during this visit, newest first. Reloading or closing the page resets this list.</p>
     {games.length ? <div className="fresh-history-grid" aria-label="Recently played games">
