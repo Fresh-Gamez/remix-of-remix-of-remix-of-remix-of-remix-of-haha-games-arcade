@@ -23,3 +23,5 @@
 - [x] Verify breakpoint boundaries, hover layering, touch, and reduced motion.
 - [x] Make desktop navigation icon-only with hover expansion and accessible keyboard/touch alternatives.
 - [x] Verify menu expansion, collapse, navigation, and phone behavior at 1280, 1600, 793, and 390px.
+- [x] Make the menu button hide and show the whole side menu, CrazyGames style.
+- [x] Verify toggling, persistence, hover expansion, and the phone drawer.

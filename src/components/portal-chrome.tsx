@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeftToLine, ArrowRightToLine, Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
+import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Moon, Puzzle, Search, Shuffle, Snowflake, Sparkles, Sun, Trophy, X, Zap } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "../lib/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
 import "../styles/pages/catalog.css";
@@ -15,6 +15,15 @@ const categoryIcons: Record<string, typeof Gamepad2> = {
   "baby-hazel": Baby, bejeweled: Gem, "2-player": Gamepad2, io: Globe, ai: Bot,
 };
 
+// CrazyGames-style toggle: three lines plus a chevron showing which way the menu will move.
+function MenuToggleGlyph({ open }: { open: boolean }) {
+  return <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24">
+    {open
+      ? <><path d="M3 6.5h13M3 12h9M3 17.5h13" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /><path d="M20.5 8.5v7L16 12z" fill="currentColor" /></>
+      : <><path d="M8 6.5h13M8 12h9M8 17.5h13" stroke="currentColor" strokeLinecap="round" strokeWidth="2" /><path d="M3.5 8.5v7L8 12z" fill="currentColor" /></>}
+  </svg>;
+}
+
 export function PortalChrome({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const navigate = useNavigate();
@@ -23,7 +32,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   const query = "q" in search && typeof search.q === "string" ? search.q : "";
   const { data: manifest } = useSuspenseQuery(catalogManifestQueryOptions());
   const { data: firstPage } = useSuspenseQuery(catalogPageQueryOptions("all", 1));
-  const [expanded, setExpanded] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
@@ -36,6 +45,12 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     document.documentElement.dataset["theme"] = theme;
     window.localStorage.setItem("fresh-games-theme", theme);
   }, [theme]);
+  useEffect(() => {
+    if (window.localStorage.getItem("fresh-games-sidebar") === "hidden") setSidebarOpen(false);
+  }, []);
+  useEffect(() => {
+    window.localStorage.setItem("fresh-games-sidebar", sidebarOpen ? "visible" : "hidden");
+  }, [sidebarOpen]);
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const randomGame = () => {
@@ -56,11 +71,11 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     })}
   </nav>;
 
-  return <div className={`portal-shell fresh-restored${expanded ? " fresh-rail-expanded" : ""}`}>
+  return <div className={`portal-shell fresh-restored${sidebarOpen ? "" : " fresh-rail-hidden"}`}>
     <a className="portal-skip-link" href="#main-content">Skip to games</a>
     <header className="portal-header">
       <div className="fresh-header-brand">
-        <button type="button" className="portal-icon-button fresh-desktop-toggle" aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={expanded} aria-controls="site-navigation" disabled={!hydrated} onClick={() => setExpanded(value => !value)}>{expanded ? <ArrowLeftToLine size={24} /> : <ArrowRightToLine size={24} />}</button>
+        <button type="button" className="portal-icon-button fresh-desktop-toggle" aria-label={sidebarOpen ? "Hide menu" : "Show menu"} aria-expanded={sidebarOpen} aria-controls="site-navigation" disabled={!hydrated} onClick={() => setSidebarOpen(value => !value)}><MenuToggleGlyph open={sidebarOpen} /></button>
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild><button type="button" className="portal-icon-button fresh-mobile-toggle" aria-label="Open menu" disabled={!hydrated}><Menu size={24} /></button></SheetTrigger>
           <SheetContent side="left" className="fresh-mobile-drawer">
