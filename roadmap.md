@@ -17,3 +17,5 @@
 - [x] Verify the updated featured card and clean player on desktop and mobile.
 - [x] Fix preview catalog loading with direct asset reads and credentialed same-origin fallback.
 - [x] Verify the catalog fix with regression tests and desktop and phone browsing.
+- [x] Resize the game player, integrate Fullscreen, and add adjacent recommendations without ads.
+- [x] Add and verify Back to game scrolling on desktop and phones.

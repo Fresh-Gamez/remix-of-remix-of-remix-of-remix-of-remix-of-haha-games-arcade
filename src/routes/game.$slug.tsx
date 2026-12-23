@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import {
   ArrowLeft,
+  ArrowUp,
   Expand,
   Gamepad2,
   History,
@@ -24,6 +25,7 @@ import { gamePageQueryOptions } from "../lib/catalog";
 import type { Game } from "../lib/games";
 import { getGameFrameUrl, GAME_FRAME_SANDBOX } from "../lib/game-embed";
 import type { CatalogGameSummary } from "../lib/catalog-shared";
+import { GameCard } from "../components/game-card";
 import "../styles/pages/player.css";
 
 export const Route = createFileRoute("/game/$slug")({
@@ -69,6 +71,24 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
   const [reloadKey, setReloadKey] = useState(0);
   const [notice, setNotice] = useState("");
   const [frameFailed, setFrameFailed] = useState(false);
+  const [showBackToGame, setShowBackToGame] = useState(false);
+
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setShowBackToGame(!entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    });
+    observer.observe(player);
+    return () => observer.disconnect();
+  }, []);
+
+  const backToGame = () => {
+    playerRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+  };
 
   const playable = frameUrl !== null;
 
@@ -104,14 +124,10 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
     <div className="game-player-shell">
       <main className="game-player-main" id="main-content">
         <Link to="/" className="game-player-back"><ArrowLeft size={17} /> Back to all games</Link>
-        <div className="game-player-heading">
-          <div>
-            <span className="game-player-category">{game.category}</span>
-            <h1>{game.title}</h1>
-          </div>
-        </div>
-
-        <section className="game-player-stage" ref={playerRef} aria-label={`${game.title} player`}>
+        <div className="game-player-layout">
+        <div className="game-player-primary">
+        <section className="game-player-panel" ref={playerRef} aria-label={`${game.title} player`}>
+        <div className="game-player-stage">
           <button type="button" className="game-player-exit-fullscreen" onClick={() => void fullscreen()}>Exit fullscreen</button>
           {frameUrl ? (
             <>
@@ -148,10 +164,18 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
             <button type="button" onClick={replay}>Retry game</button>
             <Link to="/">Choose another game</Link>
           </div>}
-        </section>
+        </div>
 
         <div className="game-player-toolbar" aria-label="Game controls">
+          <span className="game-player-toolbar-title">{game.title}</span>
           <button type="button" onClick={() => void fullscreen()} disabled={!frameUrl}><Expand size={18} /> Fullscreen</button>
+        </div>
+        </section>
+        <div className="game-player-heading">
+          <div>
+            <span className="game-player-category">{game.category}</span>
+            <h1>{game.title}</h1>
+          </div>
         </div>
         {notice && <p className="game-player-notice" role="status" aria-live="polite">{notice}</p>}
 
@@ -167,6 +191,14 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
           </dl>
           {playable && <div className="game-player-instructions"><h3>How to play</h3><p>{game.instructions}</p></div>}
         </section>
+        </div>
+        <aside className="game-player-recommendations" aria-labelledby="play-next">
+          <h2 id="play-next">Play next</h2>
+          <div className="game-player-recommendation-grid">
+            {related.slice(0, 12).map((item, index) => <GameCard key={item.slug} game={item} index={index} />)}
+          </div>
+        </aside>
+        </div>
 
         <section className="game-player-related" aria-labelledby="related-games">
           <div className="game-player-section-heading">
@@ -186,6 +218,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
           </div>
         </section>
       </main>
+      {showBackToGame && <button type="button" className="game-player-back-to-game" onClick={backToGame}><ArrowUp size={20} aria-hidden="true" /> Back to game</button>}
     </div>
   );
 }
