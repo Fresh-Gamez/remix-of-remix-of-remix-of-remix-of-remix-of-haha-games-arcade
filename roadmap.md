@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Replace history removal controls with trash icons and verify warning confirmations for single-game removal and clearing.
+- [ ] Device-only persistent history remains blocked by the project's required Cloud storage policy; do not claim history persists.
 - [x] Import the repository app, catalog, pages, artwork, and providers.
 - [x] Verify desktop and phone browsing, search, categories, and player recovery controls.
 - [x] Pass all 16 tests and the latest app checks.
