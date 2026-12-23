@@ -21,3 +21,5 @@
 - [x] Add and verify Back to game scrolling on desktop and phones.
 - [x] Apply the specified featured counts and mouse-only card pop.
 - [x] Verify breakpoint boundaries, hover layering, touch, and reduced motion.
+- [ ] Make desktop navigation icon-only with hover expansion and accessible keyboard/touch alternatives.
+- [ ] Verify menu expansion, collapse, navigation, and phone behavior.

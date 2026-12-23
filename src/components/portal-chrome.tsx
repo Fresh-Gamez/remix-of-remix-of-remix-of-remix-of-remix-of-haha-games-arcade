@@ -30,7 +30,6 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = window.localStorage.getItem("fresh-games-theme");
     setTheme(stored === "dark" || stored === "light" ? stored : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setExpanded(window.innerWidth >= 1600);
   }, []);
   useEffect(() => {
     if (!theme) return;
@@ -45,15 +44,15 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     if (game) void navigate({ to: "/game/$slug", params: { slug: game.slug } });
   };
   const navigation = (mobile: boolean) => <nav aria-label={mobile ? "Mobile categories" : "Main navigation"}>
-    <Link to="/" className={`portal-nav-link${location.pathname === "/" ? " is-active" : ""}`}><Home size={24} /><span>Home</span></Link>
-    <Link to="/history" className={`portal-nav-link${location.pathname === "/history" ? " is-active" : ""}`}><History size={24} /><span>History</span></Link>
-    <button type="button" className="portal-nav-link" onClick={randomGame}><Shuffle size={24} /><span>Random</span></button>
-    <Link to="/tags/christmas" className="portal-nav-link"><Gift size={24} /><span>Christmas</span></Link>
-    <Link to="/tags/winter" className="portal-nav-link"><Snowflake size={24} /><span>Winter</span></Link>
+    <Link aria-label="Home" to="/" className={`portal-nav-link${location.pathname === "/" ? " is-active" : ""}`}><Home size={24} /><span>Home</span></Link>
+    <Link aria-label="History" to="/history" className={`portal-nav-link${location.pathname === "/history" ? " is-active" : ""}`}><History size={24} /><span>History</span></Link>
+    <button type="button" className="portal-nav-link" aria-label="Random" onClick={randomGame}><Shuffle size={24} /><span>Random</span></button>
+    <Link aria-label="Christmas" to="/tags/christmas" className="portal-nav-link"><Gift size={24} /><span>Christmas</span></Link>
+    <Link aria-label="Winter" to="/tags/winter" className="portal-nav-link"><Snowflake size={24} /><span>Winter</span></Link>
     <div className="fresh-nav-divider" />
     {manifest.categories.map(category => {
       const Icon = categoryIcons[category.slug] ?? Gamepad2;
-      return <Link key={category.slug} to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }} className={`portal-nav-link${location.pathname === `/category/${category.slug}` ? " is-active" : ""}`}><Icon size={24} /><span>{category.name}</span><small className="fresh-category-count" aria-label={`${category.count.toLocaleString("en-US")} games`}>{category.count.toLocaleString("en-US")}</small></Link>;
+      return <Link aria-label={category.name} key={category.slug} to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }} className={`portal-nav-link${location.pathname === `/category/${category.slug}` ? " is-active" : ""}`}><Icon size={24} /><span>{category.name}</span><small className="fresh-category-count" aria-label={`${category.count.toLocaleString("en-US")} games`}>{category.count.toLocaleString("en-US")}</small></Link>;
     })}
   </nav>;
 
@@ -88,7 +87,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
       <footer className="fresh-footer">
         <div className="fresh-footer-brand"><Link to="/" className="portal-brand"><img src="/favicon.svg" alt="" width={36} height={36} /><strong>Fresh<span>Games</span></strong></Link><p>Free games. Fresh discoveries.</p><p>© Fresh Games. Game rights belong to their respective owners.</p></div>
         <div><h2>Discover</h2><Link to="/">All games</Link><Link to="/history">History</Link><Link to="/tags/christmas">Christmas games</Link><Link to="/tags/winter">Winter games</Link></div>
-        <div><h2>Categories</h2>{manifest.categories.slice(0, 6).map(category => <Link key={category.slug} to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>{category.name} games</Link>)}</div>
+        <div><h2>Categories</h2>{manifest.categories.slice(0, 6).map(category => <Link aria-label={category.name} key={category.slug} to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>{category.name} games</Link>)}</div>
         <div><h2>Play your way</h2><p>{manifest.total.toLocaleString("en-US")} catalog games</p><p>No visitor account required.</p><p>Play inside Fresh Games. Availability and device support vary by provider.</p></div>
       </footer>
     </div>
