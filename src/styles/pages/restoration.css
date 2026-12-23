@@ -40,7 +40,8 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-see-all { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 14px; font-weight: 700; color: var(--fresh-accent-ink); background: var(--fresh-soft); padding: 11px 16px; border-radius: 999px; text-decoration: none; }
 .fresh-see-all:hover { background: var(--fresh-purple); color: white; }
 .fresh-featured { padding: 18px 16px 20px; border-radius: 20px; background: var(--fresh-surface); box-shadow: var(--fresh-shadow); margin-bottom: 24px; }
-.fresh-mosaic { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; }
+.fresh-mosaic { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px; isolation: isolate; }
+.fresh-mosaic > :nth-child(n+10) { display: none !important; }
 .fresh-mosaic > :first-child { grid-column: span 2; grid-row: span 2; }
 .fresh-mosaic > :first-child .portal-game-card-image { aspect-ratio: auto; height: 100%; }
 .fresh-mosaic > :first-child .fresh-card-caption strong { font-size: 17px; }
@@ -68,8 +69,12 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-restored .portal-game-card-image .portal-game-card-foreground { position: relative; z-index: 1; object-fit: contain; }
 .fresh-restored .fresh-mosaic .portal-game-card { display: flex; flex-direction: column; height: 100%; }
 .fresh-restored .fresh-mosaic .portal-game-card-image { flex: 1; height: 100%; }
-.fresh-restored .portal-game-card:hover, .fresh-restored .portal-game-card:focus-visible { box-shadow: var(--fresh-hover); }
-.fresh-restored .portal-game-card:hover::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--fresh-purple); border-radius: 14px; pointer-events: none; }
+ .fresh-restored .portal-game-card:focus-visible { outline: 2px solid var(--fresh-purple); outline-offset: 2px; z-index: 10; }
+@media (hover:hover) and (pointer:fine) {
+  .fresh-restored .portal-game-card { transition: transform .2s cubic-bezier(.2,0,0,1), box-shadow .2s ease; }
+  .fresh-restored .portal-game-card:hover { transform: scale(1.08); z-index: 10; box-shadow: var(--fresh-hover), 0 0 0 2px var(--fresh-purple); }
+  .fresh-game-rail { padding: 14px 12px; scroll-padding-inline: 12px; }
+}
 .fresh-card-caption { position: absolute; z-index: 2; inset: auto 0 0; padding: 20px 10px 9px; background: linear-gradient(transparent,rgba(0,0,0,.72)); color: white; text-shadow: 0 1px 3px rgba(0,0,0,.55); pointer-events: none; }
 .fresh-restored .portal-game-card strong { font-size: 13px; line-height: 1.25; min-height: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; display: block; }
 .fresh-restored .portal-game-card-category { color: white; font-size: 10px; display: none; }
@@ -115,7 +120,7 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-mobile-drawer .portal-nav-link { color: var(--fresh-muted); font-size: 16px; min-height: 44px; gap: 14px; }
 .fresh-mobile-drawer .portal-nav-link:hover, .fresh-mobile-drawer .is-active { background: var(--fresh-soft); color: var(--fresh-accent-ink); }
 @media (min-width:1600px) { .fresh-game-rail { grid-auto-columns: calc((100% - 56px) / 8.2); } .fresh-mosaic { grid-template-columns: repeat(8,minmax(0,1fr)); } }
-@media (max-width:1180px) and (min-width:1024px) { .fresh-mosaic { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+@media (max-width:1180px) and (min-width:701px) { .fresh-mosaic { grid-template-columns: repeat(5,minmax(0,1fr)); } .fresh-mosaic > :nth-child(n+8) { display: none !important; } }
 @media (max-width:1023px) {
   .fresh-restored .portal-header { grid-template-columns: auto minmax(150px,1fr) auto; gap: 12px; height: 64px; padding: 0 16px; }
   .fresh-desktop-toggle { display: none !important; } .fresh-mobile-toggle { display: flex !important; }
@@ -134,6 +139,7 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
   .fresh-restored .portal-main { padding: 12px 10px; }
   .fresh-featured { padding: 14px 10px 16px; margin-bottom: 24px; }
   .fresh-mosaic { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .fresh-mosaic > :nth-child(n+5) { display: none !important; }
   .fresh-mosaic > :first-child { grid-column: span 3; grid-row: span 1; }
   .fresh-mosaic > :first-child .portal-game-card-image { aspect-ratio: 4 / 3; }
   .fresh-section-heading h2 { font-size: 18px; }
@@ -153,4 +159,4 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
   .fresh-restored .game-player-main { padding: 18px 10px; }
   .fresh-restored .game-player-heading h1 { font-size: 24px; }
 }
-@media (prefers-reduced-motion:reduce) { .fresh-restored .portal-sidebar, .fresh-card-caption, .fresh-edge-arrow, .fresh-restored .portal-game-card-image img { transition: none; } }
+@media (prefers-reduced-motion:reduce) { .fresh-restored .portal-game-card:hover { transform: none; } .fresh-restored .portal-game-card, .fresh-restored .portal-sidebar, .fresh-card-caption, .fresh-edge-arrow, .fresh-restored .portal-game-card-image img { transition: none; } }
