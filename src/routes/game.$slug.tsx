@@ -26,6 +26,7 @@ import type { Game } from "../lib/games";
 import { getGameFrameUrl, GAME_FRAME_SANDBOX } from "../lib/game-embed";
 import type { CatalogGameSummary } from "../lib/catalog-shared";
 import { GameCard } from "../components/game-card";
+import { recordRecentGame } from "../lib/recent-games";
 import "../styles/pages/player.css";
 
 export const Route = createFileRoute("/game/$slug")({
@@ -72,6 +73,7 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
   const [notice, setNotice] = useState("");
   const [frameFailed, setFrameFailed] = useState(false);
   const [showBackToGame, setShowBackToGame] = useState(false);
+  const recorded = useRef(false);
 
   useEffect(() => {
     const player = playerRef.current;
@@ -140,7 +142,13 @@ function GamePage({ game, related, total }: { game: Game; related: CatalogGameSu
                 sandbox={GAME_FRAME_SANDBOX}
                 allow="fullscreen; autoplay; accelerometer; gyroscope; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; web-share"
                 allowFullScreen
-                onLoad={() => setFrameLoaded(true)}
+                onLoad={() => {
+                  setFrameLoaded(true);
+                  if (!recorded.current) {
+                    recorded.current = true;
+                    recordRecentGame(game);
+                  }
+                }}
                 onError={() => setFrameFailed(true)}
               />
             </>

@@ -25,3 +25,8 @@
 - [x] Verify menu expansion, collapse, navigation, and phone behavior at 1280, 1600, 793, and 390px.
 - [x] Make the menu button hide and show the whole side menu, CrazyGames style.
 - [x] Verify toggling, persistence, hover expansion, and the phone drawer.
+- [ ] Add Continue playing and a working History page with removal and confirmed clearing.
+- [ ] Verify recent-game ordering, limits, desktop and phone browsing.
+- [ ] Settle between-visit history storage with the user.
+- [ ] Resolve requested local-storage persistence: project requires Lovable Cloud for saved history; approval pending.
+- [ ] Between-visit device storage with expiry remains blocked by the project’s persistent-storage requirement; expiry duration unspecified.

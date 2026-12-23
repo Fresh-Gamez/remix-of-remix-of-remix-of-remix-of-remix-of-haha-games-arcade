@@ -5,9 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { catalogPageQueryOptions } from "../lib/catalog";
 import type { CatalogCategory, CatalogGameSummary } from "../lib/catalog-shared";
 import { GameCard } from "./game-card";
+import { RecentGameCard } from "./recent-game-card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 
-export function GameCarousel({ title, items, category, multirow = false }: { title: string; items: CatalogGameSummary[]; category?: CatalogCategory; multirow?: boolean }) {
+export function GameCarousel({ title, items, category, multirow = false, historyLink = false, onRemove }: { title: string; items: CatalogGameSummary[]; category?: CatalogCategory; multirow?: boolean; historyLink?: boolean; onRemove?: (slug: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [start, setStart] = useState(true);
   const [end, setEnd] = useState(false);
@@ -31,11 +32,14 @@ export function GameCarousel({ title, items, category, multirow = false }: { tit
   };
   return <section className="fresh-carousel" aria-label={title}>
     <div className="fresh-section-heading"><h2>{title}{category && <small className="fresh-heading-count">{category.count.toLocaleString("en-US")} games</small>}</h2><div className="fresh-carousel-controls">
+      {historyLink && <Link className="fresh-see-all" to="/history">See all <ChevronRight size={14} /></Link>}
       {category && <Link className="fresh-see-all" to="/category/$slug" params={{ slug: category.slug }} search={{ q: "" }}>See all {category.count.toLocaleString("en-US")} <ChevronRight size={14} /></Link>}
     </div></div>
     <div className="fresh-rail-navigation">
-    <div ref={ref} className={`fresh-game-rail${multirow ? " fresh-game-rail-multi" : ""}`} onScroll={update} data-testid={`rail-${category?.slug ?? (multirow ? "favorites" : "featured")}`}>
-      {items.map((game, index) => <GameCard key={game.slug} game={game} index={index + 1} />)}
+    <div ref={ref} className={`fresh-game-rail${multirow ? " fresh-game-rail-multi" : ""}`} onScroll={update} data-testid={`rail-${historyLink ? "continue-playing" : category?.slug ?? (multirow ? "favorites" : "featured")}`}>
+      {items.map((game, index) => onRemove
+        ? <RecentGameCard key={game.slug} game={game} index={index + 1} onRemove={onRemove} />
+        : <GameCard key={game.slug} game={game} index={index + 1} />)}
     </div>
       <button type="button" className="fresh-edge-arrow fresh-edge-arrow-prev" aria-label={`Previous ${title}`} onClick={() => scroll(-1)} disabled={start}><ChevronLeft size={24} /></button>
       <button type="button" className="fresh-edge-arrow fresh-edge-arrow-next" aria-label={`Next ${title}`} onClick={() => scroll(1)} disabled={end}><ChevronRight size={24} /></button>

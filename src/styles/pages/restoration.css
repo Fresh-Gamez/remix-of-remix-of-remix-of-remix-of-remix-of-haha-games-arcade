@@ -127,6 +127,20 @@ html[data-theme="dark"] { --fresh-bg: #0f0a22; --fresh-surface: #191134; --fresh
 .fresh-history h1 { font-size: 28px; font-weight: 700; }
 .fresh-history p { color: var(--fresh-muted); margin: 20px 0; }
 .fresh-history a { color: var(--fresh-accent-ink); }
+.fresh-history-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 16px; }
+.fresh-recent-card { position: relative; min-width: 0; }
+.fresh-recent-card .portal-game-card { display: block; height: 100%; }
+.fresh-recent-card:focus-within { z-index: 11; }
+.fresh-remove-recent { position: absolute; top: 4px; right: 4px; z-index: 12; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--fresh-border); border-radius: 50%; background: var(--fresh-surface); color: var(--fresh-ink); cursor: pointer; box-shadow: var(--fresh-shadow); }
+.fresh-remove-recent:focus-visible { outline: 2px solid var(--fresh-purple); outline-offset: 2px; }
+.fresh-history-empty { padding: 28px 20px; border-radius: 20px; background: var(--fresh-surface); }
+@media (hover:hover) and (pointer:fine) {
+  .fresh-recent-card:hover { z-index: 11; }
+  .fresh-remove-recent { opacity: 0; pointer-events: none; }
+  .fresh-recent-card:hover .fresh-remove-recent, .fresh-recent-card:focus-within .fresh-remove-recent { opacity: 1; pointer-events: auto; }
+}
+@media (max-width:1023px) { .fresh-history-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width:700px) { .fresh-history { padding: 24px 10px; } .fresh-history-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } }
 .fresh-restored .game-player-shell { --player-bg: var(--fresh-bg); --player-surface: var(--fresh-surface); --player-ink: var(--fresh-ink); --player-muted: var(--fresh-muted); --player-accent: var(--fresh-purple); --player-accent-dark: var(--fresh-accent-ink); --player-border: var(--fresh-border); min-height: 0; }
 .fresh-restored .game-player-main { padding: 24px; max-width: 1400px; }
 .fresh-restored .game-player-heading h1 { font-size: 28px; }

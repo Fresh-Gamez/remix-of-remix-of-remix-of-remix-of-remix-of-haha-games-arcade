@@ -6,6 +6,7 @@ import type { CatalogGameSummary } from "../lib/catalog-shared";
 import { VirtualGameGrid } from "./virtual-game-grid";
 import { GameCard } from "./game-card";
 import { CatalogGuide, CategoryCarousel, GameCarousel } from "./catalog-showcase";
+import { ContinuePlaying } from "./continue-playing";
 
 const featuredGames: CatalogGameSummary[] = [
   {
@@ -156,6 +157,7 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
   return <main className="portal-main" id="main-content" tabIndex={-1}>
     {homepage ? <>
       <h1 className="portal-visually-hidden">Free online games</h1>
+      <ContinuePlaying />
       <section className="fresh-featured" aria-label="Featured now">
         <div className="fresh-section-heading"><h2>Featured now 🔥</h2><a className="fresh-see-all" href="#discover-games">Explore games <ChevronDown size={14} /></a></div>
         <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} />)}</div>
